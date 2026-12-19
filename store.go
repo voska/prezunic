@@ -20,10 +20,9 @@ import "github.com/voska/vtexkit/store"
 // call — which is what surfaces the custom provider — reports accessKey=false
 // here, so the CLI refused to log in at all. Unscoped, the same store reports
 // accessKey=true, and accesskey/send genuinely delivers a code. vtexkit v0.5.1
-// falls back to the unscoped probe, which is why no driver is needed and this
-// descriptor stays three fields.
+// falls back to the unscoped probe, which is why no driver is needed.
 //
-// Everything else is stock: the account derives correctly from the base URL,
+// The account derives correctly from the base URL,
 // Intelligent Search REST and the catalog API both answer, and subscriptions
 // are enabled (RNS returns 401 rather than 404), so `prezunic subs` works.
 //
@@ -31,9 +30,10 @@ import "github.com/voska/vtexkit/store"
 // nothing observed at Prezunic advertises a minimum. If checkout starts
 // refusing small orders with a store rule, that is the field to add.
 //
-// No Quirks and no Wishlist hashes — no evidence for either.
+// No Wishlist hashes.
 var Store = store.Store{
 	Name:        "prezunic",
 	DisplayName: "Prezunic",
 	BaseURL:     "https://www.prezunic.com.br",
+	Quirks:      store.DeliveryWindowsBRT,
 }

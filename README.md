@@ -38,6 +38,10 @@ prezunic checkout --window 0            # preview — places nothing
 prezunic checkout --window 0 --confirm  # places the order
 ```
 
+`delivery windows` and `delivery simulate` treat zero-offset delivery hours
+as Brasília time on any host. JSON `start` and `end` use `-03:00` for those
+hours and preserve any explicit nonzero offset supplied by the store.
+
 ```
 $ prezunic search "leite integral" --limit 3
 11613      Leite Líquido UHT Glória Integral c/ Tampa 1l        R$6,99  un
