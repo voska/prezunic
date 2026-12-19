@@ -4,7 +4,7 @@ go 1.25.0
 
 toolchain go1.26.12
 
-require github.com/voska/vtexkit v0.6.0
+require github.com/voska/vtexkit v0.6.1-0.20261219180413-5ff463a00c30
 
 require (
 	github.com/alecthomas/kong v1.16.0 // indirect
